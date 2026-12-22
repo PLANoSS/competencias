@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Articulación multinivel de competencias para la gestión de recursos naturales en Ecuador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --tag-bg: #f5e6c4;
+      --secondary-soft: #e6f0f3;
+      --pine-soft: #e6f1ec;
+      --brick-soft: #f7eae8;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-outline: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.2vw, 3.65rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bar & editorial typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick jump index inside masthead */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+      margin-top: var(--space-lg);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-decoration: none;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Asymmetric hero layout */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.35rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-card .kpi-note {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .aside-box-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Section 1: Relational Engine (SVG + Principles + Faculties Table) */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .principle-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .principle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .principle-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .principle-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+
+    .principle-btn[aria-pressed="true"] .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .principle-detail {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+
+    .tag-chip--pine {
+      background: var(--pine-soft);
+      color: var(--data-3);
+    }
+
+    .tag-chip--slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    .tag-chip--brick {
+      background: var(--brick-soft);
+      color: var(--data-4);
+    }
+
+    /* Architectural SVG styling */
+    .arch-svg-wrap {
+      width: 100%;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .arch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-node {
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .svg-link {
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Editorial Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    table.briefing-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    table.briefing-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+
+    table.briefing-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 2: Interactive Resource & Government Matrix */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .sector-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .sector-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .sector-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--btn-outline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+
+    .sector-context-band {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .level-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .level-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+
+    .level-card.is-dimmed {
+      opacity: 0.48;
+    }
+
+    .level-card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    .level-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .level-role {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .level-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .level-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .level-link-note {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Priority / Subsystem embedded visual bar */
+    .visual-strip {
+      margin-top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .prelacion-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .prelacion-step {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-top: 3px solid var(--data-1);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .prelacion-step--2 { border-top-color: var(--data-3); }
+    .prelacion-step--3 { border-top-color: var(--data-2); }
+    .prelacion-step--4 { border-top-color: var(--data-4); }
+
+    /* Section 3: Interactive Competence Decision Simulator */
+    .simulator-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .sim-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      background: var(--surface-container);
+      border: 1px solid var(--btn-outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .sim-output {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sim-verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .sim-chain {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .sim-chain-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* Section 4: Cascade & Citizen Control */
+    .cascade-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .cascade-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .cascade-tier {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .cascade-tier--pugs {
+      border-left: 4px solid var(--data-2);
+    }
+
+    .participation-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .participation-card {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      border-top: var(--section-rule);
+    }
+
+    /* Collapsible secondary legal reference */
+    details.legal-drawer {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    details.legal-drawer summary {
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.legal-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-xs);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .sources-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-sm);
+      padding-left: 1.15rem;
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive mobile */
+    @media (max-width: 820px) {
+      .hero-layout,
+      .split-panel,
+      .simulator-shell,
+      .cascade-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .kpi-stack {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .toc-strip {
+        gap: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- MASTHEAD & OPENING THESIS -->
+   <header class="reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">DOSSIER INSTITUCIONAL</span> <span class="dossier-meta">ORGANIZACIÓN TERRITORIAL Y AMBIENTAL · ECUADOR</span>
+     </div>
+     <span class="dossier-meta">CONSTITUCIÓN · COOTAD · COA · LORHUAA · LOOTUGS</span>
+    </div>
+    <h1 class="hero-title">Cómo se entrelazan los niveles de gobierno en la gestión de los recursos naturales</h1>
+    <p class="standfirst">En Ecuador, la gestión ambiental y de los recursos naturales no opera como una pirámide rígida ni como islas autónomas: funciona como una matriz interdependiente donde el Estado central conserva la rectoría estratégica mientras cuatro niveles de Gobiernos Autónomos Descentralizados y las organizaciones comunitarias ejercen competencias exclusivas, concurrentes y subsidiarias.</p>
+    <div class="hero-layout">
+     <div>
+      <p>El punto de partida constitucional distingue entre la titularidad estratégica de la naturaleza y la administración territorial cercana a la población. Por un lado, la Constitución otorga al Estado central competencias exclusivas sobre los recursos hídricos, la biodiversidad, los recursos forestales, el patrimonio genético y las áreas naturales protegidas. Por otro, reconoce autonomía política, administrativa y financiera a los Gobiernos Autónomos Descentralizados (GAD) regionales, provinciales, municipales o metropolitanos y parroquiales rurales.</p>
+      <p>Para que esa distribución de poder no fragmente los ecosistemas ni duplique funciones, el Código Orgánico de Organización Territorial, Autonomía y Descentralización (COOTAD) y el Código Orgánico del Ambiente (COA) obligan a todos los niveles a operar como un sistema único articulado. Ningún nivel puede gestionar el agua, el suelo o los bosques aislado de los demás.</p>
+      <nav class="toc-strip" aria-label="Secciones del informe">
+       <a class="toc-link" href="#motor-relacional"><span class="index-num">01</span> Motor relacional y principios</a> <a class="toc-link" href="#matriz-recursos"><span class="index-num">02</span> Matriz por recurso natural</a> <a class="toc-link" href="#simulador-competencias"><span class="index-num">03</span> Quién autoriza y resuelve conflictos</a> <a class="toc-link" href="#cascada-planificacion"><span class="index-num">04</span> Planificación, financiamiento y control social</a>
+      </nav>
+     </div>
+     <div>
+      <div class="kpi-stack">
+       <div class="figure-card">
+        <span class="kpi-label">Arquitectura territorial</span> <span class="value">5 niveles</span>
+        <p class="kpi-note">Gobierno Central y cuatro niveles de GAD (regional, provincial, cantonal y parroquial rural), más regímenes especiales.</p>
+       </div>
+       <div class="figure-card">
+        <span class="kpi-label">Facultades públicas</span> <span class="value">5 ejes</span>
+        <p class="kpi-note">Rectoría (exclusiva central en sectores estratégicos), planificación, regulación, control y gestión.</p>
+       </div>
+       <div class="figure-card">
+        <span class="kpi-label">Transferencias COOTAD</span> <span class="value">21% / 10%</span>
+        <p class="kpi-note">Participación de los GAD en ingresos permanentes y no permanentes del Presupuesto General (piso constitucional: 15% / 5%).</p>
+       </div>
+       <div class="figure-card">
+        <span class="kpi-label">Gestión del suelo (UAU)</span> <span class="value">15% min.</span>
+        <p class="kpi-note">Cesión gratuita mínima en Unidades de Actuación Urbanística para espacio público y equipamiento (50% a áreas verdes).</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </header>
+   <!-- SECTION 01: MOTOR RELACIONAL -->
+   <section id="motor-relacional" class="reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">SECCIÓN 01</span> <span class="dossier-meta">COOTAD ARTS. 3, 111–116 · CONSTITUCIÓN ARTS. 260, 261, 390</span>
+     </div>
+     <span class="dossier-meta">REGLAS DE ARTICULACIÓN</span>
+    </div>
+    <h2 class="section-title">Competencias frente a facultades: el engranaje que evita la fragmentación</h2>
+    <p>La clave técnica para entender la relación intergubernamental reside en separar dos conceptos del COOTAD. Una <strong>competencia</strong> es la capacidad de acción en un sector (puede ser exclusiva de un nivel o concurrente entre varios). Una <strong>facultad</strong> es la atribución concreta con la que se ejerce esa competencia: rectoría, planificación, regulación, control y gestión.</p>
+    <div class="split-panel">
+     <!-- Left: Interactive SVG diagram -->
+     <div class="figure-card arch-svg-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+       <h3 class="sub-title" style="margin:0;">Esquema interactivo de flujos intergubernamentales</h3>
+       <span class="tag-chip tag-chip--slate" id="svg-active-badge">Principio: Subsidiariedad</span>
+      </div>
+      <svg class="arch-svg" viewBox="0 0 620 390" role="img" aria-label="Diagrama de articulación entre Estado Central, GADs, Consejo Nacional de Competencias y gestión comunitaria" xmlns="http://www.w3.org/2000/svg">
+       <defs>
+        <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-1)"></path>
+        </marker>
+        <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"></path>
+        </marker>
+        <marker id="arrow-pine" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-3)"></path>
+        </marker>
+       </defs>
+       <!-- Connection lines -->
+       <line id="link-central-reg" class="svg-link" x1="210" y1="78" x2="140" y2="140" stroke="var(--data-1)" stroke-width="1.5" marker-end="url(#arrow-slate)" style="opacity: 0.2;"></line> <line id="link-central-prov" class="svg-link" x1="270" y1="78" x2="270" y2="140" stroke="var(--data-1)" stroke-width="2.8" marker-end="url(#arrow-slate)" style="opacity: 1;"></line> <line id="link-central-mun" class="svg-link" x1="330" y1="78" x2="405" y2="140" stroke="var(--data-1)" stroke-width="1.5" marker-end="url(#arrow-slate)" style="opacity: 0.2;"></line> <line id="link-prov-mun" class="svg-link" x1="320" y1="180" x2="345" y2="180" stroke="var(--data-3)" stroke-width="2.8" stroke-dasharray="4 3" style="opacity: 1;"></line> <line id="link-mun-parr" class="svg-link" x1="405" y1="214" x2="340" y2="272" stroke="var(--data-3)" stroke-width="2.8" marker-end="url(#arrow-pine)" style="opacity: 1;"></line> <line id="link-prov-parr" class="svg-link" x1="255" y1="214" x2="285" y2="272" stroke="var(--data-3)" stroke-width="1.5" marker-end="url(#arrow-pine)" style="opacity: 0.2;"></line> <line id="link-cnc-central" class="svg-link" x1="450" y1="48" x2="405" y2="48" stroke="var(--data-2)" stroke-width="1.5" marker-end="url(#arrow-gold)" style="opacity: 0.2;"></line> <line id="link-cnc-gads" class="svg-link" x1="525" y1="92" x2="475" y2="142" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-gold)" style="opacity: 0.2;"></line> <line id="link-comm-gads" class="svg-link" x1="175" y1="312" x2="230" y2="312" stroke="var(--data-3)" stroke-width="1.5" marker-end="url(#arrow-pine)" style="opacity: 0.2;"></line> <line id="link-comm-up" class="svg-link" x1="100" y1="274" x2="100" y2="216" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-gold)" style="opacity: 0.2;"></line> <!-- Node: Estado Central -->
+       <g id="node-central" class="svg-node" style="opacity: 1;">
+        <rect x="135" y="16" width="270" height="62" rx="6" fill="var(--secondary-soft)" stroke="var(--data-1)" stroke-width="2"></rect> <text x="270" y="39" text-anchor="middle" font-family="Source Serif 4, serif" font-size="14" font-weight="600" fill="var(--on-surface)">Estado Central / Entes Rectores</text> <text x="270" y="57" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--secondary)">AAN · AUA/ARCA · SENPLADES · SNGR</text> <text x="270" y="71" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--on-surface-variant)">Rectoría exclusiva y PND / ETN</text>
+       </g>
+       <!-- Node: CNC Arbitro -->
+       <g id="node-cnc" class="svg-node" style="opacity: 0.32;">
+        <rect x="450" y="16" width="154" height="76" rx="6" fill="var(--tag-bg)" stroke="var(--data-2)" stroke-width="1.5"></rect> <text x="527" y="38" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" font-weight="600" fill="var(--on-surface)">CNC</text> <text x="527" y="54" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--tertiary)">Consejo Nacional</text> <text x="527" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--tertiary)">de Competencias</text> <text x="527" y="82" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">Resuelve conflictos</text>
+       </g>
+       <!-- Node: GAD Regional -->
+       <g id="node-regional" class="svg-node" style="opacity: 0.32;">
+        <rect x="20" y="142" width="160" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect> <text x="100" y="165" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13.5" font-weight="600" fill="var(--on-surface)">GAD Regional</text> <text x="100" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Cuencas hidrográficas</text> <text x="100" y="197" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--secondary)">Consejos de cuenca</text>
+       </g>
+       <!-- Node: GAD Provincial -->
+       <g id="node-provincial" class="svg-node" style="opacity: 1;">
+        <rect x="195" y="142" width="155" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect> <text x="272" y="165" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13.5" font-weight="600" fill="var(--on-surface)">GAD Provincial</text> <text x="272" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Gestión ambiental rural</text> <text x="272" y="197" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--secondary)">Riego y microcuencas</text>
+       </g>
+       <!-- Node: GAD Municipal -->
+       <g id="node-municipal" class="svg-node" style="opacity: 1;">
+        <rect x="365" y="142" width="235" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect> <text x="482" y="165" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13.5" font-weight="600" fill="var(--on-surface)">GAD Municipal / Metropolitano</text> <text x="482" y="182" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Uso del suelo (PUGS) y agua potable</text> <text x="482" y="197" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--secondary)">Desechos, saneamiento y zona urbana</text>
+       </g>
+       <!-- Node: GAD Parroquial -->
+       <g id="node-parroquial" class="svg-node" style="opacity: 1;">
+        <rect x="235" y="274" width="230" height="76" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect> <text x="350" y="297" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13.5" font-weight="600" fill="var(--on-surface)">GAD Parroquial Rural</text> <text x="350" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">Conservación local y viveros</text> <text x="350" y="330" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--secondary)">Vigilancia y tejido comunitario</text>
+       </g>
+       <!-- Node: Comunas y Juntas -->
+       <g id="node-comunitario" class="svg-node" style="opacity: 0.32;">
+        <rect x="20" y="274" width="160" height="76" rx="6" fill="var(--pine-soft)" stroke="var(--data-3)" stroke-width="1.5"></rect> <text x="100" y="297" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" font-weight="600" fill="var(--on-surface)">Comunas y Juntas</text> <text x="100" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10" fill="var(--data-3)">Agua potable, riego y páramos</text> <text x="100" y="330" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--on-surface-variant)">Silla vacía y veedurías</text>
+       </g>
+       <text x="310" y="378" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">FLUJO CONTINUO DE COORDINACIÓN, SUBSIDIARIEDAD Y COMPLEMENTARIEDAD</text>
+      </svg>
+     </div>
+     <!-- Right: Interactive 5 Principles selector -->
+     <div>
+      <p style="font-weight:600; color:var(--secondary); margin-bottom:var(--space-sm);">Explore los cinco principios que rigen la relación entre niveles (COOTAD, Art. 3):</p>
+      <div class="principle-buttons" role="group" aria-label="Principios de relación intergubernamental">
+       <button type="button" class="principle-btn" data-principle="unidad" aria-pressed="false" onclick="selectPrinciple('unidad')"> <span><span class="index-num">01</span> Unidad del Estado y del ordenamiento</span> <span class="dossier-meta">Art. 3.a</span> </button> <button type="button" class="principle-btn" data-principle="subsidiariedad" aria-pressed="true" onclick="selectPrinciple('subsidiariedad')"> <span><span class="index-num">02</span> Subsidiariedad y ejercicio supletorio</span> <span class="dossier-meta">Art. 3.d</span> </button> <button type="button" class="principle-btn" data-principle="coordinacion" aria-pressed="false" onclick="selectPrinciple('coordinacion')"> <span><span class="index-num">03</span> Coordinación y corresponsabilidad</span> <span class="dossier-meta">Art. 3.c</span> </button> <button type="button" class="principle-btn" data-principle="complementariedad" aria-pressed="false" onclick="selectPrinciple('complementariedad')"> <span><span class="index-num">04</span> Complementariedad en la planificación</span> <span class="dossier-meta">Art. 3.e</span> </button> <button type="button" class="principle-btn" data-principle="solidaridad" aria-pressed="false" onclick="selectPrinciple('solidaridad')"> <span><span class="index-num">05</span> Solidaridad y equidad interterritorial</span> <span class="dossier-meta">Art. 3 / 132</span> </button>
+      </div>
+      <div class="principle-detail" id="principle-detail" aria-live="polite">
+       <span class="aside-box-label" id="principle-tag">Constitución Art. 390 · COOTAD Art. 3.d</span>
+       <h3 class="sub-title" id="principle-title">Privilegiar al nivel más cercano, con respaldo supletorio</h3>
+       <p id="principle-desc">Se prioriza la gestión de servicios y políticas públicas en los niveles de gobierno más cercanos a la población para ganar eficacia y control social. Los niveles superiores solo actúan en asuntos de interés nacional o de forma temporal y supletoria cuando las capacidades locales resultan insuficientes.</p>
+       <p id="principle-example" style="font-size:0.92rem; color:var(--secondary); font-weight:600;">En la práctica: en un desastre natural o emergencia, el municipio lidera la primera respuesta territorial; si su capacidad se ve superada, el GAD provincial y el Gobierno Central brindan apoyo técnico y financiero sin relevarlo de su responsabilidad.</p>
+      </div>
+     </div>
+    </div>
+    <!-- Faculties table -->
+    <div style="margin-top: var(--space-xl);">
+     <h3 class="sub-title">Cómo se reparten las cinco facultades en los sectores estratégicos (COOTAD, Arts. 111–116)</h3>
+     <p>En sectores estratégicos como el agua, la biodiversidad, los bosques y los recursos naturales no renovables, el Estado central no delega la rectoría, pero sí comparte la operación territorial con los GAD.</p>
+     <div class="table-wrap">
+      <table class="briefing-table">
+       <thead>
+        <tr>
+         <th>Facultad</th>
+         <th>Qué implica</th>
+         <th>¿Puede ser concurrente?</th>
+         <th>Ejemplo en gestión ambiental e hídrica</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><strong>Rectoría</strong></td>
+         <td>Definir la política pública nacional y el modelo de gestión del sector.</td>
+         <td><span class="tag-chip tag-chip--brick">Exclusiva Central</span></td>
+         <td>La Autoridad Ambiental Nacional dicta la política del Sistema Nacional Descentralizado de Gestión Ambiental (SNDGA); la AUA dirige el sistema estratégico del agua.</td>
+        </tr>
+        <tr>
+         <td><strong>Planificación</strong></td>
+         <td>Fijar metas, zonificaciones e instrumentos territoriales y sectoriales.</td>
+         <td><span class="tag-chip tag-chip--pine">Concurrente articulada</span></td>
+         <td>El PND y la ETN orientan los PDOT provinciales, cantonales y parroquiales, y se cruzan con los Planes de Gestión Integral por Cuenca Hidrográfica.</td>
+        </tr>
+        <tr>
+         <td><strong>Regulación</strong></td>
+         <td>Emitir normas técnicas, parámetros y ordenanzas territoriales.</td>
+         <td><span class="tag-chip tag-chip--pine">Concurrente subordinada</span></td>
+         <td>ARCA emite normativa técnica nacional de agua; los GAD acreditados generan ordenanzas para controlar contaminación y uso del suelo (PUGS) sin contradecir la ley nacional.</td>
+        </tr>
+        <tr>
+         <td><strong>Control</strong></td>
+         <td>Monitoreo, otorgamiento o suspensión de permisos y sanción de infracciones.</td>
+         <td><span class="tag-chip tag-chip--pine">Concurrente (SUMA)</span></td>
+         <td>La AAN, la AUA y los GAD acreditados coordinan el monitoreo de vertidos y calidad ambiental; la SOT vigila el cumplimiento del uso de suelo.</td>
+        </tr>
+        <tr>
+         <td><strong>Gestión</strong></td>
+         <td>Ejecución directa de obras, servicios públicos y conservación en territorio.</td>
+         <td><span class="tag-chip tag-chip--pine">Concurrente y subsidiaria</span></td>
+         <td>GAD provinciales operan riego; municipios prestan agua potable y gestionan desechos sólidos; parroquias y juntas comunitarias protegen fuentes y reforestan.</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 02: MATRIZ VIVA POR RECURSO -->
+   <section id="matriz-recursos" class="reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">SECCIÓN 02</span> <span class="dossier-meta">LORHUAA · COA · LOOTUGS · LEY DE TIERRAS · ENACE</span>
+     </div>
+     <span class="dossier-meta">DESPLIEGUE SECTORIAL MULTINIVEL</span>
+    </div>
+    <h2 class="section-title">Un mismo territorio, cuatro recursos: qué hace cada nivel y cómo se conecta</h2>
+    <p>Seleccione un recurso natural para ver cómo se distribuyen las responsabilidades desde el Estado central hasta las juntas comunitarias, o filtre por un nivel de gobierno específico para seguir su huella en cada ámbito.</p>
+    <div class="controls-bar">
+     <div class="control-group">
+      <span class="control-label">1. Seleccione el recurso o ámbito</span>
+      <div class="btn-row" role="group" aria-label="Ámbitos de recursos naturales">
+       <button type="button" class="sector-btn" data-sector="agua" aria-pressed="true" onclick="selectSector('agua')">Agua y cuencas</button> <button type="button" class="sector-btn" data-sector="biodiversidad" aria-pressed="false" onclick="selectSector('biodiversidad')">Biodiversidad y bosques</button> <button type="button" class="sector-btn" data-sector="suelo" aria-pressed="false" onclick="selectSector('suelo')">Suelo y tierras rurales</button> <button type="button" class="sector-btn" data-sector="riesgos" aria-pressed="false" onclick="selectSector('riesgos')">Riesgos y clima</button>
+      </div>
+     </div>
+     <div class="control-group">
+      <label class="control-label" for="level-highlight">2. Resaltar un nivel específico</label> <select id="level-highlight" class="select-input" onchange="highlightLevel(this.value)"> <option value="all">Todos los niveles (vista completa)</option> <option value="central">Estado Central / Entes Rectores</option> <option value="regional">GAD Regional</option> <option value="provincial">GAD Provincial</option> <option value="municipal">GAD Municipal / Metropolitano</option> <option value="parroquial">GAD Parroquial Rural</option> <option value="comunitario">Comunas, Juntas y Ciudadanía</option> </select>
+     </div>
+    </div>
+    <div class="sector-context-band" id="sector-context" aria-live="polite">
+     <span class="aside-box-label" id="sector-legal-ref">CONSTITUCIÓN ART. 318 · LORHUAA · COOTAD ARTS. 132, 133, 136</span>
+     <h3 class="sub-title" id="sector-heading">El ciclo del agua une la rectoría central por cuenca con la gestión pública y comunitaria</h3>
+     <p id="sector-summary">El agua es patrimonio nacional estratégico de dominio público, inalienable e imprescriptible; está prohibida cualquier propiedad privada o privatización. La gestión es exclusivamente pública o comunitaria, articulando la cuenca hidrográfica como unidad de planificación.</p>
+    </div>
+    <div class="matrix-grid" id="matrix-grid" aria-live="polite">
+            <article class="level-card " data-level="central">
+              <div class="level-card-header">
+                <h3 class="level-name">Estado Central (AUA y ARCA)</h3>
+                <span class="level-role">Rectoría, cuencas y control técnico</span>
+              </div>
+              <ul class="level-list"><li>La Autoridad Única del Agua (AUA) dirige el sistema estratégico, formula el Plan Nacional de Recursos Hídricos y los Planes de Gestión Integral por Cuenca.</li><li>Delimita fuentes de agua y zonas de restricción en acuíferos; otorga autorizaciones de aprovechamiento productivo respetando la prelación de usos.</li><li>La ARCA emite normativa técnica, regula estándares de calidad, fija criterios tarifarios y sanciona incumplimientos.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Se enlaza con la Autoridad Ambiental Nacional para controlar vertidos y con los GAD para alinear obras a la planificación por cuenca.</div>
+            </article>
+          
+            <article class="level-card " data-level="regional">
+              <div class="level-card-header">
+                <h3 class="level-name">GAD Regional</h3>
+                <span class="level-role">Ordenamiento de cuencas</span>
+              </div>
+              <ul class="level-list"><li>Gestiona el ordenamiento de cuencas hidrográficas mediante política y normativa regional.</li><li>Articula los PDOT de los distintos GAD ubicados dentro de una misma cuenca con las políticas nacionales de manejo hídrico.</li><li>Crea y lidera los Consejos de Cuenca Hidrográfica garantizando participación de todos los niveles y juntas comunitarias.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Actúa en coordinación directa con la AUA y ejecuta de forma subsidiaria o concurrente programas con otros GAD (COOTAD, Art. 132).</div>
+            </article>
+          
+            <article class="level-card " data-level="provincial">
+              <div class="level-card-header">
+                <h3 class="level-name">GAD Provincial</h3>
+                <span class="level-role">Riego, drenaje y microcuencas</span>
+              </div>
+              <ul class="level-list"><li>Planifica, construye, opera y mantiene los sistemas de riego y drenaje en su circunscripción (COOTAD, Art. 133).</li><li>Ejecuta obras de infraestructura en cuencas y microcuencas conforme a la planificación nacional y territorial.</li><li>Aprueba su plan provincial de riego alineado al plan nacional de riego y fomento productivo.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Coordina con la AUA, la autoridad rectora agropecuaria, los GAD parroquiales rurales y las juntas de regantes.</div>
+            </article>
+          
+            <article class="level-card " data-level="municipal">
+              <div class="level-card-header">
+                <h3 class="level-name">GAD Municipal / Metropolitano</h3>
+                <span class="level-role">Agua potable y saneamiento</span>
+              </div>
+              <ul class="level-list"><li>Presta los servicios públicos de agua potable, alcantarillado, depuración de aguas residuales y saneamiento ambiental (COOTAD, Art. 137).</li><li>Delimita, regula y preserva el acceso público a riberas, playas y lechos de ríos, lagos y lagunas.</li><li>Es responsable del tratamiento de aguas servidas para evitar la contaminación de los cuerpos hídricos.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Si capta agua de otra jurisdicción cantonal o provincial, suscribe convenios con retorno económico técnico para conservar la cuenca de origen.</div>
+            </article>
+          
+            <article class="level-card " data-level="parroquial">
+              <div class="level-card-header">
+                <h3 class="level-name">GAD Parroquial Rural</h3>
+                <span class="level-role">Coordinación y vigilancia rural</span>
+              </div>
+              <ul class="level-list"><li>Coordina la implementación de los servicios de agua potable, alcantarillado y saneamiento en las parroquias rurales.</li><li>Vigila la ejecución de obras hídricas y la calidad de la prestación de los servicios públicos en su territorio.</li><li>Promueve la organización territorial de base para el cuidado de fuentes locales.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Sirve de puente operativo entre los municipios, los gobiernos provinciales y las juntas comunitarias de agua y riego.</div>
+            </article>
+          
+            <article class="level-card " data-level="comunitario">
+              <div class="level-card-header">
+                <h3 class="level-name">Comunas y Juntas de Agua / Riego</h3>
+                <span class="level-role">Gestión comunitaria sin fines de lucro</span>
+              </div>
+              <ul class="level-list"><li>Las Juntas Administradoras de Agua Potable y Juntas de Riego prestan servicios públicos bajo criterios de sostenibilidad y equidad (LORHUAA, Art. 43).</li><li>Son corresponsables junto al Estado en la protección, recuperación y conservación de fuentes de agua y manejo de páramos (LORHUAA, Art. 12).</li><li>Aplican prácticas ancestrales integradas en las normas técnicas de conservación.</li></ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> Reciben personería jurídica de la AUA y fortalecimiento técnico, administrativo y económico vía alianzas público-comunitarias.</div>
+            </article>
+          </div>
+    <!-- Dynamic contextual visual strip below the matrix -->
+    <div class="visual-strip" id="sector-visual-strip" aria-live="polite">
+          <h3 class="sub-title" style="margin-bottom:var(--space-xs);">Orden constitucional de prelación del uso del agua (Constitución Art. 318 · LORHUAA Art. 95)</h3>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm); max-width:none;">Ninguna autoridad local ni nacional puede autorizar aprovechamientos productivos sin respetar estrictamente esta jerarquía:</p>
+          <div class="prelacion-bars">
+            <div class="prelacion-step ">
+              <strong style="display:block; font-size:0.95rem; margin-bottom:var(--space-xs);">1.º Consumo humano</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant); line-height:1.4; display:block;">Prioridad absoluta para garantizar el derecho humano al agua y la salud pública.</span>
+            </div>
+          
+            <div class="prelacion-step prelacion-step--2">
+              <strong style="display:block; font-size:0.95rem; margin-bottom:var(--space-xs);">2.º Riego soberanía alimentaria</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant); line-height:1.4; display:block;">Asegura la producción de alimentos sanos y el acceso equitativo de pequeños productores.</span>
+            </div>
+          
+            <div class="prelacion-step prelacion-step--3">
+              <strong style="display:block; font-size:0.95rem; margin-bottom:var(--space-xs);">3.º Caudal ecológico</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant); line-height:1.4; display:block;">Garantiza la sustentabilidad de los ecosistemas acuáticos, páramos y ciclos vitales.</span>
+            </div>
+          
+            <div class="prelacion-step prelacion-step--4">
+              <strong style="display:block; font-size:0.95rem; margin-bottom:var(--space-xs);">4.º Actividades productivas</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant); line-height:1.4; display:block;">Requiere autorización estatal de la AUA; su orden interno puede ajustarse según la cuenca.</span>
+            </div>
+          </div>
+        </div>
+   </section>
+   <!-- SECTION 03: SIMULADOR DE COMPETENCIA EN LA PRÁCTICA -->
+   <section id="simulador-competencias" class="reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">SECCIÓN 03</span> <span class="dossier-meta">COA ARTS. 166–169 · COOTAD ARTS. 127, 132, 136</span>
+     </div>
+     <span class="dossier-meta">RESOLUCIÓN DE CASOS Y CONFLICTOS</span>
+    </div>
+    <h2 class="section-title">¿Quién otorga el permiso ambiental y quién resuelve cuando hay cruce territorial?</h2>
+    <p>En la gestión cotidiana, las dudas surgen cuando una obra cruza límites cantonales, afecta áreas frágiles o es impulsada por el propio GAD. El Código Orgánico del Ambiente (Arts. 166–169) aplica una regla estricta de <strong>escala ascendente y no auto-regulación</strong>, complementada por el arbitraje técnico del Consejo Nacional de Competencias.</p>
+    <div style="margin-bottom: var(--space-md);">
+     <span class="control-label" style="display:block; margin-bottom: var(--space-xs);">Escenarios frecuentes para probar al instante:</span>
+     <div class="preset-row">
+      <button type="button" class="preset-btn" onclick="applySimPreset('riego')">Sistema de riego provincial</button> <button type="button" class="preset-btn" onclick="applySimPreset('relleno')">Gestión de desechos municipales</button> <button type="button" class="preset-btn" onclick="applySimPreset('snap')">Obra cantonal en Área Protegida</button> <button type="button" class="preset-btn" onclick="applySimPreset('interprovincial')">Proyecto hídrico interprovincial</button>
+     </div>
+    </div>
+    <div class="simulator-shell">
+     <div class="figure-card sim-inputs">
+      <div class="control-group">
+       <label class="control-label" for="sim-promoter">1. ¿Quién promueve el proyecto, obra o actividad?</label> <select id="sim-promoter" class="select-input" onchange="updateCompetenceSim()"> <option value="privado">Actor privado, comunitario o empresa mixta (regla territorial)</option> <option value="parroquial">Una o varias Juntas Parroquiales Rurales</option> <option value="municipal">Un GAD Municipal o Metropolitano</option> <option value="provincial">Un GAD Provincial</option> </select>
+      </div>
+      <div class="control-group">
+       <label class="control-label" for="sim-scope">2. ¿Dónde se ubica o qué alcance tiene?</label> <select id="sim-scope" class="select-input" onchange="updateCompetenceSim()"> <option value="cantonal">Dentro de un solo cantón (o zona no delimitada cercana)</option> <option value="multiprovincial_canton">Involucra a más de un cantón dentro de la misma provincia</option> <option value="interprovincial">Cruza más de una provincia (o cantón + provincia)</option> <option value="snap">Dentro del SNAP, zonas intangibles o Patrimonio Forestal Nacional</option> <option value="estrategico">Sector estratégico constitucional o interés nacional / alto impacto</option> </select>
+      </div>
+      <div class="control-group">
+       <label class="control-label" for="sim-accredited">3. ¿El GAD correspondiente está acreditado ante el SUMA?</label> <select id="sim-accredited" class="select-input" onchange="updateCompetenceSim()"> <option value="si">Sí — cuenta con acreditación vigente</option> <option value="no">No — carece de acreditación ante el SUMA</option> </select>
+      </div>
+      <div class="aside-box" style="margin-top:var(--space-xs);">
+       <span class="aside-box-label">Conflicto entre autoridades (COA, Art. 169)</span>
+       <p style="font-size:0.9rem;">Si existen varias autoridades acreditadas en una misma circunscripción, se define por actividad, territorio y tiempo (o decide la AAN). Si el conflicto ocurre entre un GAD acreditado y la Autoridad Ambiental Nacional, resuelve el <strong>Consejo Nacional de Competencias (CNC)</strong>.</p>
+      </div>
+     </div>
+     <div class="sim-output" id="sim-output" aria-live="polite">
+      <div>
+       <span class="dossier-pill" id="sim-badge">COMPETENCIA DESCENTRALIZADA</span>
+       <h3 class="sim-verdict-title" id="sim-authority" style="margin-top:var(--space-sm);">GAD Municipal o Metropolitano acreditado</h3>
+       <p id="sim-rule" style="color:var(--secondary); font-weight:600; margin-top:var(--space-xs);">Regla aplicable: Regla por circunscripción cantonal — COA, Art. 168.1</p>
+      </div>
+      <p id="sim-explanation">Para proyectos privados, comunitarios o de economía mixta ejecutados dentro de un solo cantón (fuera del SNAP, Patrimonio Forestal o sectores estratégicos), la autoridad ambiental competente es el GAD Municipal o Metropolitano acreditado.</p>
+      <div class="sim-chain" id="sim-chain">
+            <div class="sim-chain-item">
+              <strong style="display:block; font-size:0.9rem; margin-bottom:var(--space-xs);">Distribución urbano-rural (COA, Art. 27)</strong>
+              <span style="font-size:0.88rem; color:var(--on-surface-variant);">Si el GAD Provincial posee la competencia ambiental acreditada, el municipio ejerce sus facultades de control ambiental prioritariamente en la zona urbana mientras mantiene su rectoría sobre el uso del suelo cantonal.</span>
+            </div>
+          
+            <div class="sim-chain-item">
+              <strong style="display:block; font-size:0.9rem; margin-bottom:var(--space-xs);">Resolución de conflictos (COA, Art. 169)</strong>
+              <span style="font-size:0.88rem; color:var(--on-surface-variant);">Si concurrieran dos autoridades acreditadas en la misma circunscripción, la competencia se define por actividad, territorio y tiempo o la dirime la AAN.</span>
+            </div>
+          </div>
+     </div>
+    </div>
+    <details class="legal-drawer">
+     <summary>Reglas especiales de compensación y solidaridad interterritorial (COOTAD Arts. 132 y 136)</summary>
+     <p><strong>Retorno económico por fuentes hídricas en otra jurisdicción:</strong> Cuando un municipio capta agua potable desde una fuente ubicada en otro cantón o provincia, o cuando el Gobierno Central ejecuta proyectos hídricos multipropósito estratégicos, la ley ordena suscribir convenios que garanticen un <strong>retorno económico fijado técnicamente</strong> a favor de los GAD de origen para mantener, conservar y recuperar la cuenca hidrográfica.</p>
+     <p><strong>Empresas mixtas y mancomunidades:</strong> Las empresas mixtas con participación estatal siguen las reglas de competencia del nivel de gobierno correspondiente (COA, Art. 167). Además, los GAD pueden conformar <strong>mancomunidades y consorcios</strong> (COOTAD, Art. 290; COA, Art. 231) para gestionar conjuntamente cuencas, residuos sólidos o servicios públicos que superan la escala de un solo territorio.</p>
+    </details>
+   </section>
+   <!-- SECTION 04: CASCADA DE PLANIFICACIÓN, FINANCIAMIENTO Y CONTROL CIUDADANO -->
+   <section id="cascada-planificacion" class="reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">SECCIÓN 04</span> <span class="dossier-meta">COPLAFIP ARTS. 49–53, 115 · LOOTUGS ART. 15 · LOPC ARTS. 77, 82, 84</span>
+     </div>
+     <span class="dossier-meta">COHERENCIA Y VIGILANCIA SOCIAL</span>
+    </div>
+    <h2 class="section-title">La cascada obligatoria: cómo los planes nacionales bajan al predio y la ciudadanía los fiscaliza</h2>
+    <p>La articulación legal no queda en el papel porque la planificación territorial y los presupuestos públicos están encadenados por ley. Ninguna entidad puede contraer compromisos presupuestarios sin sujeción a su plan y sin certificación previa (COPLAFIP, Arts. 49 y 115).</p>
+    <div class="cascade-layout">
+     <!-- Left: Planning Cascade -->
+     <div class="cascade-steps">
+      <div class="cascade-tier">
+       <span class="index-num">N1</span>
+       <div>
+        <h3 class="sub-title">Plan Nacional de Desarrollo (PND) y Estrategia Territorial Nacional (ETN)</h3>
+        <p style="font-size:0.9375rem;">Máxima directriz política y administrativa, obligatoria para todo el sector público. La ETN orienta el ordenamiento territorial de escala nacional, la protección del patrimonio natural y define lineamientos específicos para frontera, Amazonía, Galápagos y espacio marino-costero (COPLAFIP, Art. 53).</p>
+       </div>
+      </div>
+      <div class="cascade-tier">
+       <span class="index-num">N2</span>
+       <div>
+        <h3 class="sub-title">Planes sectoriales vinculantes (Agua, SNAP, Páramos, Clima)</h3>
+        <p style="font-size:0.9375rem;">Actúan como directrices temáticas que deben incorporarse en los PDOT locales: el Plan Nacional de Recursos Hídricos y los Planes de Gestión por Cuenca (AUA), las regulaciones del Patrimonio Forestal Nacional (PFN), los Planes de Manejo del SNAP, los planes para el ecosistema páramo (COA, Art. 101) y la Estrategia Nacional de Cambio Climático junto a la ENACE.</p>
+       </div>
+      </div>
+      <div class="cascade-tier">
+       <span class="index-num">N3</span>
+       <div>
+        <h3 class="sub-title">PDOT Regional y PDOT Provincial (enlace intermedio)</h3>
+        <p style="font-size:0.9375rem;">Armonizan el PND con las capacidades del territorio. El PDOT provincial incorpora la gestión ambiental rural, el plan de riego y las políticas de cambio climático, y articula la vialidad y fomento productivo sin duplicar competencias municipales.</p>
+       </div>
+      </div>
+      <div class="cascade-tier cascade-tier--pugs">
+       <span class="index-num">N4</span>
+       <div>
+        <h3 class="sub-title">PDOT Cantonal y Plan de Uso y Gestión del Suelo (PUGS)</h3>
+        <p style="font-size:0.9375rem;"><strong>Punto de anclaje obligatorio para públicos y privados (LOOTUGS, Art. 15).</strong> Mientras los PDOT orientan a la administración pública, el PUGS y sus planes complementarios son vinculantes para toda persona natural o jurídica. Clasifican el suelo urbano y rural de protección y fijan tratamientos de conservación o recuperación vigilados por la Superintendencia de Ordenamiento Territorial (SOT).</p>
+       </div>
+      </div>
+      <div class="cascade-tier">
+       <span class="index-num">N5</span>
+       <div>
+        <h3 class="sub-title">PDOT Parroquial Rural y Presupuestos Participativos</h3>
+        <p style="font-size:0.9375rem;">Acoge el diagnóstico cantonal y provincial, detalla la localización de obras comunitarias, integra criterios climáticos y ejecuta la priorización de inversiones junto a barrios, comunas y recintos.</p>
+       </div>
+      </div>
+     </div>
+     <!-- Right: Citizen Participation & Control -->
+     <div class="participation-grid">
+      <div class="aside-box">
+       <span class="aside-box-label">Eje transversal democrático</span>
+       <h3 class="sub-title">La ciudadanía como cuarto punto de apoyo</h3>
+       <p style="font-size:0.9375rem;">La participación no es meramente consultiva ni decorativa: atraviesa la planificación, la ejecución comunitaria y el control social en todos los niveles de gobierno.</p>
+      </div>
+      <div class="participation-card">
+       <span class="tag-chip tag-chip--slate">Constitución Art. 398 · LOPC Art. 82</span>
+       <h3 class="sub-title" style="margin-top:var(--space-xs);">Consulta ambiental previa y Acuerdo de Escazú</h3>
+       <p style="font-size:0.92rem;">Toda decisión o autorización estatal que pueda afectar al ambiente debe ser consultada amplia y oportunamente a la comunidad por el Estado. Si existe oposición mayoritaria, la decisión requiere resolución motivada de la instancia administrativa superior. El Acuerdo de Escazú refuerza el acceso a la información, justicia ambiental y protección de defensores.</p>
+      </div>
+      <div class="participation-card">
+       <span class="tag-chip tag-chip--pine">LOPC Arts. 61, 77 · COOTAD Art. 300</span>
+       <h3 class="sub-title" style="margin-top:var(--space-xs);">Silla vacía, asambleas y presupuestos participativos</h3>
+       <p style="font-size:0.92rem;">En las sesiones de los órganos legislativos de los GAD, una o varias representaciones ciudadanas ocupan la <strong>silla vacía</strong> con voz y voto según el tema. Los Consejos de Planificación local incorporan delegados ciudadanos para aprobar prioridades antes del presupuesto anual.</p>
+      </div>
+      <div class="participation-card">
+       <span class="tag-chip">LOPC Art. 84 · LORHUAA Art. 43</span>
+       <h3 class="sub-title" style="margin-top:var(--space-xs);">Veedurías ciudadanas y cogestión comunitaria</h3>
+       <p style="font-size:0.92rem;">Las veedurías permiten monitorear obras, servicios y rendición de cuentas en cualquier función del Estado. En zonas rurales, las juntas administradoras de agua potable y riego y las comunas ejercen gestión directa mediante alianzas público-comunitarias respaldadas técnicamente por los GAD y la AUA.</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- FOOTER / SOURCES -->
+   <footer class="dossier-footer reveal-section">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">FUENTES NORMATIVAS Y DE POLÍTICA</span> <span class="dossier-meta">SÍNTESIS DOCUMENTAL</span>
+     </div>
+     <span class="dossier-meta">REPÚBLICA DEL ECUADOR</span>
+    </div>
+    <p style="max-width:none;">Todas las relaciones de competencias, facultades, porcentajes y mecanismos expuestos en este dossier provienen directamente del marco normativo y estratégico vigente analizado:</p>
+    <ul class="sources-list">
+     <li>Constitución de la República del Ecuador (Arts. 66, 71–74, 83, 95–97, 238–278, 281, 315–318, 390, 395–398, 415).</li>
+     <li>Código Orgánico de Organización Territorial, Autonomía y Descentralización — COOTAD (Arts. 1–4, 29, 41–65, 93, 111–137, 153–154, 163, 191–204, 290, 300–301).</li>
+     <li>Código Orgánico del Ambiente — COA (Arts. 3, 7–9, 25–28, 34–58, 93, 101, 139–153, 161, 166–169, 191, 231, 239, 250–251, 267, 308).</li>
+     <li>Ley Orgánica de Recursos Hídricos, Usos y Aprovechamiento del Agua — LORHUAA (Arts. 1, 12, 14, 34, 40, 43, 95).</li>
+     <li>Ley Orgánica de Ordenamiento Territorial, Uso y Gestión de Suelo — LOOTUGS (Arts. 14–15, 32, 87, 113 y mecanismos de gestión de suelo).</li>
+     <li>Código Orgánico de Planificación y Finanzas Públicas — COPLAFIP (Arts. 3–4, 49–54, 112–117).</li>
+     <li>Ley Orgánica de Tierras Rurales y Territorios Ancestrales (Arts. 4, 13, 97).</li>
+     <li>Ley Orgánica para la Gestión Integral del Riesgo de Desastres (Principios, Art. 14, Art. 56).</li>
+     <li>Ley Orgánica de Participación Ciudadana — LOPC (Arts. 11, 33–34, 61, 77, 82, 84).</li>
+     <li>Estrategia Nacional de Acción para el Empoderamiento Climático — ENACE 2026–2035 y notas técnicas de descentralización y planificación territorial.</li>
+    </ul>
+   </footer>
+  </main>
+  <script>
+    const PRINCIPLES_DATA = {
+      unidad: {
+        badge: `Principio: Unidad`,
+        tag: `COOTAD, Art. 3.a`,
+        title: `Unidad jurídica, territorial y económica`,
+        desc: `La autonomía política, administrativa y financiera de los GAD nunca pone en riesgo el carácter unitario del Estado ni habilita fragmentaciones. La Constitución y las leyes nacionales ambientales, hídricas y de suelo obligan a todos los niveles por igual.`,
+        example: `En la práctica: las ordenanzas ambientales cantonales o provinciales deben sujetarse a las normas técnicas y límites permisibles emitidos por la Autoridad Ambiental Nacional (COA, Art. 161).`,
+        activeNodes: [`node-central`, `node-regional`, `node-provincial`, `node-municipal`, `node-parroquial`],
+        activeLinks: [`link-central-reg`, `link-central-prov`, `link-central-mun`]
+      },
+      subsidiariedad: {
+        badge: `Principio: Subsidiariedad`,
+        tag: `Constitución Art. 390 · COOTAD Art. 3.d`,
+        title: `Privilegiar al nivel más cercano, con respaldo supletorio`,
+        desc: `Se prioriza la gestión de servicios y políticas públicas en los niveles de gobierno más cercanos a la población para ganar eficacia y control social. Los niveles superiores solo actúan en asuntos de interés nacional o de forma temporal y supletoria cuando las capacidades locales resultan insuficientes.`,
+        example: `En la práctica: en un desastre natural o emergencia, el municipio lidera la primera respuesta territorial; si su capacidad se ve superada, el GAD provincial y el Gobierno Central brindan apoyo técnico y financiero sin relevarlo de su responsabilidad.`,
+        activeNodes: [`node-municipal`, `node-parroquial`, `node-provincial`, `node-central`],
+        activeLinks: [`link-mun-parr`, `link-prov-mun`, `link-central-prov`]
+      },
+      coordinacion: {
+        badge: `Principio: Coordinación`,
+        tag: `COOTAD Art. 3.c · COA Art. 169`,
+        title: `Responsabilidad compartida sin duplicidades`,
+        desc: `Todos los niveles de gobierno comparten la responsabilidad de garantizar el buen vivir y los derechos de la naturaleza. Deben trabajar de manera articulada, evitando superposiciones u omisiones mediante convenios, mancomunidades, consorcios y reglas claras de control.`,
+        example: `En la práctica: para controlar vertidos contaminantes en un río, la Autoridad Única del Agua coordina con la Autoridad Ambiental Nacional y con los GAD acreditados en el SUMA (LORHUAA; COA).`,
+        activeNodes: [`node-central`, `node-cnc`, `node-provincial`, `node-municipal`, `node-comunitario`],
+        activeLinks: [`link-prov-mun`, `link-cnc-central`, `link-cnc-gads`, `link-comm-gads`]
+      },
+      complementariedad: {
+        badge: `Principio: Complementariedad`,
+        tag: `COOTAD Art. 3.e · COPLAFIP Art. 49`,
+        title: `Articulación obligatoria de la planificación territorial`,
+        desc: `Los GAD tienen la obligación compartida de alinear sus Planes de Desarrollo y Ordenamiento Territorial (PDOT) al Plan Nacional de Desarrollo (PND) y a la Estrategia Territorial Nacional (ETN), integrando además criterios climáticos, hídricos y de patrimonio forestal.`,
+        example: `En la práctica: el PUGS municipal debe respetar las zonas declaradas dentro del Sistema Nacional de Áreas Protegidas (SNAP) y las áreas de protección hídrica definidas por la AUA.`,
+        activeNodes: [`node-central`, `node-regional`, `node-provincial`, `node-municipal`, `node-parroquial`],
+        activeLinks: [`link-central-reg`, `link-central-prov`, `link-central-mun`, `link-mun-parr`, `link-prov-parr`]
+      },
+      solidaridad: {
+        badge: `Principio: Solidaridad y Equidad`,
+        tag: `COOTAD Arts. 3, 132, 136, 192`,
+        title: `Redistribución territorial y retorno por servicios ambientales`,
+        desc: `Obliga a redistribuir y reorientar los recursos públicos para compensar inequidades territoriales y garantizar el acceso equitativo a servicios básicos y un ambiente sano en todo el país, reconociendo el valor de las cuencas proveedoras.`,
+        example: `En la práctica: cuando una ciudad capta agua potable de otra jurisdicción o el Estado construye un proyecto multipropósito, se establecen convenios con retorno económico técnico para conservar la cuenca de origen.`,
+        activeNodes: [`node-central`, `node-regional`, `node-provincial`, `node-municipal`, `node-comunitario`],
+        activeLinks: [`link-comm-up`, `link-central-reg`, `link-prov-mun`, `link-comm-gads`]
+      }
+    };
+
+    const SECTORS_DATA = {
+      agua: {
+        legalRef: `CONSTITUCIÓN ART. 318 · LORHUAA · COOTAD ARTS. 132, 133, 136`,
+        heading: `El ciclo del agua une la rectoría central por cuenca con la gestión pública y comunitaria`,
+        summary: `El agua es patrimonio nacional estratégico de dominio público, inalienable e imprescriptible; está prohibida cualquier propiedad privada o privatización. La gestión es exclusivamente pública o comunitaria, articulando la cuenca hidrográfica como unidad de planificación.`,
+        levels: [
+          {
+            key: `central`,
+            name: `Estado Central (AUA y ARCA)`,
+            role: `Rectoría, cuencas y control técnico`,
+            items: [
+              `La Autoridad Única del Agua (AUA) dirige el sistema estratégico, formula el Plan Nacional de Recursos Hídricos y los Planes de Gestión Integral por Cuenca.`,
+              `Delimita fuentes de agua y zonas de restricción en acuíferos; otorga autorizaciones de aprovechamiento productivo respetando la prelación de usos.`,
+              `La ARCA emite normativa técnica, regula estándares de calidad, fija criterios tarifarios y sanciona incumplimientos.`
+            ],
+            link: `Se enlaza con la Autoridad Ambiental Nacional para controlar vertidos y con los GAD para alinear obras a la planificación por cuenca.`
+          },
+          {
+            key: `regional`,
+            name: `GAD Regional`,
+            role: `Ordenamiento de cuencas`,
+            items: [
+              `Gestiona el ordenamiento de cuencas hidrográficas mediante política y normativa regional.`,
+              `Articula los PDOT de los distintos GAD ubicados dentro de una misma cuenca con las políticas nacionales de manejo hídrico.`,
+              `Crea y lidera los Consejos de Cuenca Hidrográfica garantizando participación de todos los niveles y juntas comunitarias.`
+            ],
+            link: `Actúa en coordinación directa con la AUA y ejecuta de forma subsidiaria o concurrente programas con otros GAD (COOTAD, Art. 132).`
+          },
+          {
+            key: `provincial`,
+            name: `GAD Provincial`,
+            role: `Riego, drenaje y microcuencas`,
+            items: [
+              `Planifica, construye, opera y mantiene los sistemas de riego y drenaje en su circunscripción (COOTAD, Art. 133).`,
+              `Ejecuta obras de infraestructura en cuencas y microcuencas conforme a la planificación nacional y territorial.`,
+              `Aprueba su plan provincial de riego alineado al plan nacional de riego y fomento productivo.`
+            ],
+            link: `Coordina con la AUA, la autoridad rectora agropecuaria, los GAD parroquiales rurales y las juntas de regantes.`
+          },
+          {
+            key: `municipal`,
+            name: `GAD Municipal / Metropolitano`,
+            role: `Agua potable y saneamiento`,
+            items: [
+              `Presta los servicios públicos de agua potable, alcantarillado, depuración de aguas residuales y saneamiento ambiental (COOTAD, Art. 137).`,
+              `Delimita, regula y preserva el acceso público a riberas, playas y lechos de ríos, lagos y lagunas.`,
+              `Es responsable del tratamiento de aguas servidas para evitar la contaminación de los cuerpos hídricos.`
+            ],
+            link: `Si capta agua de otra jurisdicción cantonal o provincial, suscribe convenios con retorno económico técnico para conservar la cuenca de origen.`
+          },
+          {
+            key: `parroquial`,
+            name: `GAD Parroquial Rural`,
+            role: `Coordinación y vigilancia rural`,
+            items: [
+              `Coordina la implementación de los servicios de agua potable, alcantarillado y saneamiento en las parroquias rurales.`,
+              `Vigila la ejecución de obras hídricas y la calidad de la prestación de los servicios públicos en su territorio.`,
+              `Promueve la organización territorial de base para el cuidado de fuentes locales.`
+            ],
+            link: `Sirve de puente operativo entre los municipios, los gobiernos provinciales y las juntas comunitarias de agua y riego.`
+          },
+          {
+            key: `comunitario`,
+            name: `Comunas y Juntas de Agua / Riego`,
+            role: `Gestión comunitaria sin fines de lucro`,
+            items: [
+              `Las Juntas Administradoras de Agua Potable y Juntas de Riego prestan servicios públicos bajo criterios de sostenibilidad y equidad (LORHUAA, Art. 43).`,
+              `Son corresponsables junto al Estado en la protección, recuperación y conservación de fuentes de agua y manejo de páramos (LORHUAA, Art. 12).`,
+              `Aplican prácticas ancestrales integradas en las normas técnicas de conservación.`
+            ],
+            link: `Reciben personería jurídica de la AUA y fortalecimiento técnico, administrativo y económico vía alianzas público-comunitarias.`
+          }
+        ],
+        visualTitle: `Orden constitucional de prelación del uso del agua (Constitución Art. 318 · LORHUAA Art. 95)`,
+        visualNote: `Ninguna autoridad local ni nacional puede autorizar aprovechamientos productivos sin respetar estrictamente esta jerarquía:`,
+        visualCards: [
+          { step: `1.º Consumo humano`, cls: ``, detail: `Prioridad absoluta para garantizar el derecho humano al agua y la salud pública.` },
+          { step: `2.º Riego soberanía alimentaria`, cls: `prelacion-step--2`, detail: `Asegura la producción de alimentos sanos y el acceso equitativo de pequeños productores.` },
+          { step: `3.º Caudal ecológico`, cls: `prelacion-step--3`, detail: `Garantiza la sustentabilidad de los ecosistemas acuáticos, páramos y ciclos vitales.` },
+          { step: `4.º Actividades productivas`, cls: `prelacion-step--4`, detail: `Requiere autorización estatal de la AUA; su orden interno puede ajustarse según la cuenca.` }
+        ]
+      },
+      biodiversidad: {
+        legalRef: `COA ARTS. 25–28, 43–48, 93, 101 · CONSTITUCIÓN ARTS. 71, 261`,
+        heading: `La Autoridad Ambiental Nacional fija los estándares del SNAP y los GAD gestionan lo urbano y rural`,
+        summary: `El Código Orgánico del Ambiente articula el Sistema Nacional Descentralizado de Gestión Ambiental (SNDGA) bajo la rectoría central, delimitando con precisión las facultades rurales de las provincias, las urbanas y de residuos de los municipios y el rol de los cuatro subsistemas de áreas protegidas.`,
+        levels: [
+          {
+            key: `central`,
+            name: `Autoridad Ambiental Nacional (AAN)`,
+            role: `Rectoría SNDGA, SNAP y Patrimonio Forestal`,
+            items: [
+              `Ejerce la rectoría del SNDGA y del Sistema Único de Manejo Ambiental (SUMA); dicta criterios técnicos y listas de especies amenazadas.`,
+              `Administra el Subsistema Estatal del SNAP, las zonas intangibles y el Patrimonio Forestal Nacional; emite licencias de proyectos estratégicos o de gran magnitud.`,
+              `Formula planes de conservación para páramos no intervenidos (COA, Art. 101) y crea incentivos económicos para conservación de bosques nativos, páramos y manglares.`
+            ],
+            link: `Coordina con la Policía Nacional y Fuerzas Armadas la tutela del Patrimonio Forestal Nacional y con la Autoridad Agraria en páramos intervenidos.`
+          },
+          {
+            key: `regional`,
+            name: `GAD Regional`,
+            role: `Articulación macroterritorial`,
+            items: [
+              `Integra la variable ambiental y de conservación de ecosistemas en la planificación del desarrollo regional.`,
+              `Coordina corredores ecológicos y políticas interprovinciales de sostenibilidad dentro del SNDGA.`,
+              `Puede gestionar concurrentemente actividades productivas sostenibles como el turismo ecológico.`
+            ],
+            link: `Enlaza las directrices ambientales nacionales con las políticas provinciales y cantonales.`
+          },
+          {
+            key: `provincial`,
+            name: `GAD Provincial`,
+            role: `Gestión ambiental en áreas rurales`,
+            items: [
+              `Ejerce la gestión ambiental provincial en zonas rurales: protección de recurso forestal, vida silvestre, viveros, prevención de incendios y plagas (COA, Art. 26).`,
+              `Controla parámetros de agua, suelo, aire y ruido, y otorga autorizaciones administrativas si se acredita ante el SUMA.`,
+              `Administra y financia áreas protegidas declaradas en el Subsistema Autónomo Descentralizado.`
+            ],
+            link: `En áreas rurales coordina con la AAN en páramos no intervenidos y supervisa proyectos promovidos por municipios cuando está acreditado.`
+          },
+          {
+            key: `municipal`,
+            name: `GAD Municipal / Metropolitano`,
+            role: `Gestión urbana, residuos y fauna`,
+            items: [
+              `Cuando el GAD provincial ejerce la competencia rural, el municipio aplica sus facultades ambientales en la zona urbana (COA, Art. 27).`,
+              `Responsable exclusivo del manejo integral de residuos sólidos no peligrosos y desechos sanitarios, y de definir rutas de transporte para residuos peligrosos (COA, Arts. 231, 239).`,
+              `Regula y controla el arbolado y fauna urbana y gestiona servicios de prevención de incendios.`
+            ],
+            link: `Puede conformar mancomunidades o consorcios intercantonales para la disposición final de residuos sólidos y trazabilidad.`
+          },
+          {
+            key: `parroquial`,
+            name: `GAD Parroquial Rural`,
+            role: `Conservación comunitaria y educación`,
+            items: [
+              `Efectúa forestación y reforestación con fines de conservación y promueve viveros y semillas certificadas (COA, Art. 28).`,
+              `Incentiva actividades productivas comunitarias sostenibles y la preservación de la biodiversidad local.`,
+              `Promueve la educación ambiental, organización y vigilancia ciudadana de los derechos de la naturaleza.`
+            ],
+            link: `Sus proyectos ambientales son regulados por el municipio acreditado (o provincia/AAN) y se alinean a ordenanzas cantonales y provinciales.`
+          },
+          {
+            key: `comunitario`,
+            name: `Comunas, Nacionalidades y Privados`,
+            role: `Subsistemas Comunitario y Privado`,
+            items: [
+              `Integran áreas protegidas comunitarias (comunas, pueblos y nacionalidades) y privadas dentro del SNAP bajo declaratoria de la AAN (COA, Arts. 45–46).`,
+              `Las comunidades dentro de áreas protegidas mantienen aprovechamientos sostenibles tradicionales y ancestrales acordes al plan de manejo.`,
+              `Propietarios y comunidades pueden constituir servidumbres ecológicas voluntarias y acceder a incentivos de conservación.`
+            ],
+            link: `Participan obligatoriamente en la formulación de planes para el ecosistema páramo y en la administración de todos los subsistemas del SNAP.`
+          }
+        ],
+        visualTitle: `Los cuatro subsistemas del Sistema Nacional de Áreas Protegidas (COA, Arts. 43–46)`,
+        visualNote: `La conservación in situ combina titularidad pública, descentralizada, comunitaria y privada bajo rectoría de la Autoridad Ambiental Nacional:`,
+        visualCards: [
+          { step: `Subsistema Estatal`, cls: ``, detail: `Rectoría, administración y regulación directa de la Autoridad Ambiental Nacional.` },
+          { step: `Subsistema Autónomo`, cls: `prelacion-step--2`, detail: `Áreas de los GAD declaradas por la AAN; los GAD asumen su manejo y financiamiento.` },
+          { step: `Subsistema Comunitario`, cls: `prelacion-step--3`, detail: `Territorios de comunas, comunidades, pueblos y nacionalidades declarados por la AAN.` },
+          { step: `Subsistema Privado`, cls: `prelacion-step--4`, detail: `Predios privados declarados como área protegida; sus propietarios administran el plan de manejo.` }
+        ]
+      },
+      suelo: {
+        legalRef: `LOOTUGS · LEY DE TIERRAS RURALES ARTS. 4, 13 · COPLAFIP · CONSTITUCIÓN ART. 415`,
+        heading: `El municipio clasifica y regula el suelo, bajo directrices nacionales y función ambiental agraria`,
+        summary: `La competencia sobre el uso y ocupación del suelo urbano y rural pertenece a los municipios y distritos metropolitanos, pero sus Planes de Uso y Gestión del Suelo (PUGS) deben acatar la Estrategia Territorial Nacional, los límites ambientales de la tierra rural y el control de la Superintendencia de Ordenamiento Territorial.`,
+        levels: [
+          {
+            key: `central`,
+            name: `Estado Central (Consejo Técnico, SOT y Autoridad Agraria)`,
+            role: `Regulación nacional, vigilancia y tierras rurales`,
+            items: [
+              `El Consejo Técnico de Uso y Gestión del Suelo emite normas nacionales obligatorias sobre clasificación, usos y edificabilidades.`,
+              `La Superintendencia de Ordenamiento Territorial (SOT) vigila, controla y sanciona incumplimientos de la planificación urbana y territorial.`,
+              `La Autoridad Agraria Nacional regula la tierra rural y verifica su función social y ambiental previo informe de la AAN; prohíbe ampliar la frontera agrícola en páramos, manglares, humedales y bosques primarios.`
+            ],
+            link: `El ente rector de hábitat administra el Catastro Nacional Integrado Georreferenciado alimentado por los municipios.`
+          },
+          {
+            key: `regional`,
+            name: `GAD Regional`,
+            role: `Planificación regional`,
+            items: [
+              `Formula el plan de desarrollo regional y ordenamiento territorial con visión macro.`,
+              `Articula la infraestructura regional y racionaliza intervenciones territoriales entre provincias.`,
+              `Promueve el equilibrio territorial y la función social y ambiental de la propiedad.`
+            ],
+            link: `Sus directrices territoriales orientan la coherencia entre planes provinciales y cantonales.`
+          },
+          {
+            key: `provincial`,
+            name: `GAD Provincial`,
+            role: `Desarrollo rural y fomento productivo`,
+            items: [
+              `Elabora el PDOT provincial articulado a la planificación nacional, cantonal y parroquial.`,
+              `Fomenta la actividad productiva agropecuaria evitando la concentración o acaparamiento de recursos productivos (COOTAD, Art. 135).`,
+              `Desarrolla vivienda de interés social en el área rural respetando el lote mínimo y la normativa urbanística municipal (COOTAD, Art. 41.h).`
+            ],
+            link: `Coordina la vialidad rural y la zonificación productiva sin invadir la competencia municipal de regulación de uso del suelo.`
+          },
+          {
+            key: `municipal`,
+            name: `GAD Municipal / Metropolitano`,
+            role: `Titular del uso y gestión del suelo`,
+            items: [
+              `Formula el PDOT cantonal y el PUGS (vinculante para públicos y privados), definiendo suelo urbano, rural y de protección (LOOTUGS, Art. 15).`,
+              `Aplica tratamientos de conservación (zonas de alto valor ambiental o agrícola) y recuperación; elabora y actualiza los catastros urbanos y rurales cada bienio.`,
+              `Gestiona bancos de suelo, concesión onerosa de derechos, Unidades de Actuación Urbanística y relocalización de asentamientos en áreas naturales o de riesgo.`
+            ],
+            link: `Controla el aprovechamiento del suelo costero susceptible de dominio privado y delimita las áreas para vivienda de interés social (hasta 10% en urbanizaciones de cantones > 20.000 hab.).`
+          },
+          {
+            key: `parroquial`,
+            name: `GAD Parroquial Rural`,
+            role: `Detalle local del territorio`,
+            items: [
+              `Acoge el diagnóstico y modelo territorial del nivel cantonal y provincial en su PDOT parroquial.`,
+              `Especifica el detalle informativo de su circunscripción y localiza obras e infraestructuras comunitarias.`,
+              `Impulsa formas asociativas rurales y preserva prácticas territoriales locales.`
+            ],
+            link: `No puede emitir afectaciones ni modificar la clasificación de suelo definida en el PUGS cantonal.`
+          },
+          {
+            key: `comunitario`,
+            name: `Comunas, Territorios Ancestrales y Propietarios`,
+            role: `Función ambiental y derechos colectivos`,
+            items: [
+              `Las tierras de comunas, comunidades, pueblos y nacionalidades ancestrales gozan de seguridad jurídica y respeto a la propiedad comunitaria (Ley de Tierras, Art. 4).`,
+              `Los propietarios privados deben cumplir la función social y ambiental de la tierra y ceder al menos el 15% del área útil en Unidades de Actuación Urbanística.`,
+              `La ciudadanía participa en el beneficio de las plusvalías urbanísticas y controla prácticas especulativas.`
+            ],
+            link: `En zonas especiales de conservación o servidumbres ecológicas, el uso del predio se armoniza mediante acuerdos o regulaciones del PUGS.`
+          }
+        ],
+        visualTitle: `Instrumentos clave de gestión del suelo vinculados a la conservación (LOOTUGS · COOTAD)`,
+        visualNote: `Los municipios cuentan con herramientas jurídicas concretas para equilibrar desarrollo urbano, vivienda y protección ambiental:`,
+        visualCards: [
+          { step: `Suelo de Protección`, cls: ``, detail: `Aplica tratamiento de conservación a zonas de alto valor ambiental, agrícola o paisajístico.` },
+          { step: `Cesión en UAU (15%)`, cls: `prelacion-step--2`, detail: `Propietarios ceden mínimo 15% del área útil urbanizable (al menos la mitad para áreas verdes).` },
+          { step: `Concesión Onerosa`, cls: `prelacion-step--3`, detail: `Captura plusvalías por cambio de uso o mayor edificabilidad para financiar agua segura y saneamiento.` },
+          { step: `Relocalización`, cls: `prelacion-step--4`, detail: `Reubica asentamientos situados en áreas de protección natural o zonas de riesgo mediante Zonas de Interés Social.` }
+        ]
+      },
+      riesgos: {
+        legalRef: `CONSTITUCIÓN ART. 390 · LEY DE GESTIÓN INTEGRAL DEL RIESGO · ENACE 2026–2035 · COA ARTS. 250–251`,
+        heading: `La descentralización subsidiaria en riesgos y la acción climática transversal`,
+        summary: `El manejo de desastres naturales es competencia exclusiva del Estado central, pero se ejecuta de manera concurrente a través del Sistema Nacional Descentralizado de Gestión Integral del Riesgo de Desastres. Todos los GAD lideran en su territorio según su capacidad y reciben apoyo subsidiario cuando son superados.`,
+        levels: [
+          {
+            key: `central`,
+            name: `Estado Central (SNGR, AAN y CICC)`,
+            role: `Rectoría de riesgos y estrategia climática`,
+            items: [
+              `La Secretaría Nacional de Gestión de Riesgos (SNGR) ejerce rectoría, elabora mapas nacionales de amenazas y riesgos y estandariza protocolos técnicos (Ley de Riesgos, Art. 56).`,
+              `Actúa de forma inmediata y subsidiaria ante daños ambientales o desastres que rebasen la capacidad local (Constitución, Arts. 390, 397).`,
+              `La AAN, junto al Comité Interinstitucional de Cambio Climático (CICC), dicta la Estrategia Nacional de Cambio Climático, el PNA, PLANMICC y la ENACE 2026–2035.`
+            ],
+            link: `Transfiere capacidades y coordina la respuesta humanitaria junto con las entidades técnico-científicas y la cooperación internacional.`
+          },
+          {
+            key: `regional`,
+            name: `GAD Regional`,
+            role: `Mitigación y cuencas resilientes`,
+            items: [
+              `Integra la gestión de riesgos y el cambio climático en el ordenamiento regional de cuencas hidrográficas.`,
+              `Coordina respuestas interprovinciales ante eventos extremos que afecten corredores territoriales.`,
+              `Articula políticas de adaptación ecosistémica a escala regional.`
+            ],
+            link: `Brinda soporte técnico de mayor escala territorial cuando los niveles inferiores enfrentan amenazas compartidas.`
+          },
+          {
+            key: `provincial`,
+            name: `GAD Provincial`,
+            role: `Planificación climática y apoyo subsidiario`,
+            items: [
+              `Incorpora criterios de cambio climático en los PDOT y demás instrumentos de planificación provincial (COA, Art. 26.11).`,
+              `Desarrolla programas provinciales de difusión y educación sobre cambio climático y prevención de incendios forestales.`,
+              `Brinda apoyo concurrente y subsidiario técnico y financiero a cantones y parroquias de su provincia ante emergencias.`
+            ],
+            link: `Protege la infraestructura vial rural y los sistemas de riego frente a variabilidad climática y eventos extremos.`
+          },
+          {
+            key: `municipal`,
+            name: `GAD Municipal / Metropolitano`,
+            role: `Prevención urbana, bomberos y uso seguro`,
+            items: [
+              `Gestiona los servicios de prevención, protección, socorro y extinción de incendios (Cuerpos de Bomberos).`,
+              `Inserta criterios de cambio climático y mapas de amenazas en PDOT y PUGS, restringiendo asentamientos en zonas de riesgo (COA, Art. 27.14).`,
+              `Previenen financiamiento oportuno y rinden cuentas anuales sobre metas de reducción de riesgos en su ámbito.`
+            ],
+            link: `Su liderazgo directo en primera línea se apoya en la SNGR y en el GAD provincial cuando la emergencia excede la escala cantonal.`
+          },
+          {
+            key: `parroquial`,
+            name: `GAD Parroquial Rural`,
+            role: `Articulación territorial de primera línea`,
+            items: [
+              `Inserta criterios de cambio climático en su PDOT parroquial de forma articulada con el municipio, la provincia y la política nacional (COA, Art. 28.4).`,
+              `Facilita procesos de capacitación local, organización comunitaria y primera respuesta en asentamientos rurales.`,
+              `Canaliza información territorial temprana hacia los COE cantonales y provinciales.`
+            ],
+            link: `Trabaja directamente con las organizaciones sociales y comunidades rurales para reducir vulnerabilidades locales.`
+          },
+          {
+            key: `comunitario`,
+            name: `Ciudadanía, Academia y Sector Privado`,
+            role: `Autoprotección y Pilar 5 de la ENACE`,
+            items: [
+              `Aplican medidas de autoprotección y reducción de riesgos bajo lineamientos del ente rector (principio de corresponsabilidad).`,
+              `Participan en la co-construcción y evaluación de políticas climáticas mediante el Pilar 5 de Participación Pública de la ENACE 2026–2035.`,
+              `Todo operador privado tiene responsabilidad objetiva de prevenir impactos y ejecutar medidas inmediatas de contingencia y remediación (COA, Art. 308).`
+            ],
+            link: `La ENACE impulsa alianzas entre academia, organizaciones civiles y GAD para fortalecer capacidades técnicas territoriales.`
+          }
+        ],
+        visualTitle: `Principios operativos de la gestión integral del riesgo y adaptación climática`,
+        visualNote: `Cuando ocurre un evento adverso o se planifica adaptación al cambio climático, la respuesta sigue cuatro reglas obligatorias:`,
+        visualCards: [
+          { step: `Liderazgo cercano`, cls: ``, detail: `El GAD más cercano a la población asume la responsabilidad directa en su circunscripción.` },
+          { step: `Apoyo subsidiario`, cls: `prelacion-step--2`, detail: `Niveles de mayor ámbito y capacidad apoyan sin relevar al GAD local de su responsabilidad.` },
+          { step: `Precaución e inmediatez`, cls: `prelacion-step--3`, detail: `Ante duda de impacto ambiental grave, se adoptan medidas protectoras aunque falte certeza científica.` },
+          { step: `Responsabilidad objetiva`, cls: `prelacion-step--4`, detail: `Quien genera daño ambiental debe restaurar integralmente el ecosistema e indemnizar; la acción es imprescriptible.` }
+        ]
+      }
+    };
+
+    const SIM_PRESETS = {
+      riego: { promoter: `provincial`, scope: `multiprovincial_canton`, accredited: `si` },
+      relleno: { promoter: `municipal`, scope: `cantonal`, accredited: `si` },
+      snap: { promoter: `municipal`, scope: `snap`, accredited: `si` },
+      interprovincial: { promoter: `privado`, scope: `interprovincial`, accredited: `si` }
+    };
+
+    function selectPrinciple(key) {
+      const data = PRINCIPLES_DATA[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.principle-btn');
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.principle === key ? 'true' : 'false');
+      });
+
+      const badge = document.getElementById('svg-active-badge');
+      const tag = document.getElementById('principle-tag');
+      const title = document.getElementById('principle-title');
+      const desc = document.getElementById('principle-desc');
+      const example = document.getElementById('principle-example');
+
+      if (badge) badge.textContent = data.badge;
+      if (tag) tag.textContent = data.tag;
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+      if (example) example.textContent = data.example;
+
+      const allNodeIds = [`node-central`, `node-cnc`, `node-regional`, `node-provincial`, `node-municipal`, `node-parroquial`, `node-comunitario`];
+      allNodeIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isActive = data.activeNodes.indexOf(id) !== -1;
+        el.style.opacity = isActive ? '1' : '0.32';
+      });
+
+      const allLinkIds = [`link-central-reg`, `link-central-prov`, `link-central-mun`, `link-prov-mun`, `link-mun-parr`, `link-prov-parr`, `link-cnc-central`, `link-cnc-gads`, `link-comm-gads`, `link-comm-up`];
+      allLinkIds.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const isActive = data.activeLinks.indexOf(id) !== -1;
+        el.style.opacity = isActive ? '1' : '0.2';
+        el.setAttribute('stroke-width', isActive ? '2.8' : '1.5');
+      });
+    }
+
+    let currentSector = 'agua';
+    let currentHighlight = 'all';
+
+    function renderSectorMatrix() {
+      const sector = SECTORS_DATA[currentSector];
+      if (!sector) return;
+
+      const refEl = document.getElementById('sector-legal-ref');
+      const headEl = document.getElementById('sector-heading');
+      const sumEl = document.getElementById('sector-summary');
+      const gridEl = document.getElementById('matrix-grid');
+      const stripEl = document.getElementById('sector-visual-strip');
+
+      if (refEl) refEl.textContent = sector.legalRef;
+      if (headEl) headEl.textContent = sector.heading;
+      if (sumEl) sumEl.textContent = sector.summary;
+
+      if (gridEl) {
+        let html = '';
+        sector.levels.forEach(function (lvl) {
+          let stateClass = '';
+          if (currentHighlight !== 'all') {
+            stateClass = (currentHighlight === lvl.key) ? 'is-highlighted' : 'is-dimmed';
+          }
+          const itemsHtml = lvl.items.map(function (it) {
+            return `<li>${it}</li>`;
+          }).join('');
+
+          html += `
+            <article class="level-card ${stateClass}" data-level="${lvl.key}">
+              <div class="level-card-header">
+                <h3 class="level-name">${lvl.name}</h3>
+                <span class="level-role">${lvl.role}</span>
+              </div>
+              <ul class="level-list">${itemsHtml}</ul>
+              <div class="level-link-note"><strong>Vínculo clave:</strong> ${lvl.link}</div>
+            </article>
+          `;
+        });
+        gridEl.innerHTML = html;
+      }
+
+      if (stripEl) {
+        const cardsHtml = sector.visualCards.map(function (c) {
+          return `
+            <div class="prelacion-step ${c.cls}">
+              <strong style="display:block; font-size:0.95rem; margin-bottom:var(--space-xs);">${c.step}</strong>
+              <span style="font-size:0.875rem; color:var(--on-surface-variant); line-height:1.4; display:block;">${c.detail}</span>
+            </div>
+          `;
+        }).join('');
+
+        stripEl.innerHTML = `
+          <h3 class="sub-title" style="margin-bottom:var(--space-xs);">${sector.visualTitle}</h3>
+          <p style="font-size:0.92rem; color:var(--on-surface-variant); margin-bottom:var(--space-sm); max-width:none;">${sector.visualNote}</p>
+          <div class="prelacion-bars">${cardsHtml}</div>
+        `;
+      }
+    }
+
+    function selectSector(sectorKey) {
+      if (!SECTORS_DATA[sectorKey]) return;
+      currentSector = sectorKey;
+      const btns = document.querySelectorAll('.sector-btn');
+      btns.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.sector === sectorKey ? 'true' : 'false');
+      });
+      renderSectorMatrix();
+    }
+
+    function highlightLevel(levelKey) {
+      currentHighlight = levelKey || 'all';
+      renderSectorMatrix();
+    }
+
+    function applySimPreset(presetKey) {
+      const preset = SIM_PRESETS[presetKey];
+      if (!preset) return;
+      const pEl = document.getElementById('sim-promoter');
+      const sEl = document.getElementById('sim-scope');
+      const aEl = document.getElementById('sim-accredited');
+      if (pEl) pEl.value = preset.promoter;
+      if (sEl) sEl.value = preset.scope;
+      if (aEl) aEl.value = preset.accredited;
+      updateCompetenceSim();
+    }
+
+    function updateCompetenceSim() {
+      const pEl = document.getElementById('sim-promoter');
+      const sEl = document.getElementById('sim-scope');
+      const aEl = document.getElementById('sim-accredited');
+      if (!pEl || !sEl || !aEl) return;
+
+      const promoter = pEl.value;
+      const scope = sEl.value;
+      const accredited = aEl.value === 'si';
+
+      let authority = ``;
+      let rule = ``;
+      let explanation = ``;
+      let chain = [];
+
+      if (scope === 'snap' || scope === 'estrategico') {
+        authority = `Autoridad Ambiental Nacional (AAN)`;
+        rule = scope === 'snap' ? `Competencia exclusiva — COA, Art. 166.2` : `Competencia exclusiva — COA, Art. 166.1 y 166.3`;
+        explanation = scope === 'snap'
+          ? `Todo proyecto o actividad dentro del Sistema Nacional de Áreas Protegidas (SNAP), zonas intangibles o el Patrimonio Forestal Nacional (salvo plantaciones forestales y sistemas agroforestales de producción) corresponde de forma exclusiva a la Autoridad Ambiental Nacional, sin importar quién lo promueva o si el GAD local está acreditado.`
+          : `Los proyectos declarados de interés nacional, de alto impacto o riesgo ambiental, o pertenecientes a los sectores estratégicos constitucionales (como energía, hidrocarburos, minería o grandes proyectos hídricos) son competencia exclusiva de la Autoridad Ambiental Nacional.`;
+        chain = [
+          { title: `Articulación territorial obligatoria`, text: `La AAN evalúa la compatibilidad con el Plan de Manejo del área protegida y coordina con los GAD el cumplimiento del PUGS y el ordenamiento territorial.` },
+          { title: `Participación y consulta (Art. 398 CRE)`, text: `Toda decisión o autorización que pueda afectar el ambiente exige consulta ambiental amplia y oportuna a la comunidad por parte del Estado.` }
+        ];
+      } else if (scope === 'interprovincial') {
+        authority = `Autoridad Ambiental Nacional (AAN)`;
+        rule = `Regla territorial interprovincial — COA, Art. 168.4 y 168.5`;
+        explanation = `Cuando una obra o actividad abarca más de una circunscripción provincial —o involucra simultáneamente más de una circunscripción municipal y provincial— la regulación ambiental sube automáticamente a la Autoridad Ambiental Nacional para evitar decisiones fragmentadas.`;
+        chain = [
+          { title: `Coordinación de cuencas y territorios`, text: `Los GAD provinciales y municipales involucrados aportan criterios en sus PDOT; en recursos hídricos, interviene además el GAD Regional y la AUA.` },
+          { title: `Retorno o compensación (COOTAD, Arts. 132 y 136)`, text: `Si el proyecto aprovecha fuentes hídricas de otra jurisdicción, se acuerdan convenios de retorno económico para conservar la cuenca de origen.` }
+        ];
+      } else if (promoter === 'provincial') {
+        authority = `Autoridad Ambiental Nacional (AAN)`;
+        rule = `Regla de no auto-regulación — COA, Art. 166.4 y 167.3`;
+        explanation = `Un GAD Provincial no puede emitir su propia licencia o autorización ambiental. Si el proyecto es promovido por el Gobierno Provincial (por ejemplo, un sistema de riego o vía rural), la Autoridad Ambiental Nacional asume obligatoriamente el proceso.`;
+        chain = [
+          { title: `Rol del GAD Provincial como promotor`, text: `Presenta el Plan de Manejo Ambiental (PMA) y cumple los parámetros técnicos de agua, suelo y ruido fijados por la AAN.` },
+          { title: `Coordinación con parroquias y juntas`, text: `En sistemas de riego, coordina con la Autoridad Única del Agua, las juntas de regantes y los GAD parroquiales rurales (COOTAD, Art. 133).` }
+        ];
+      } else if (promoter === 'municipal') {
+        if (accredited) {
+          authority = `GAD Provincial acreditado ante el SUMA`;
+          rule = `Regla de escala ascendente — COA, Art. 167.2`;
+          explanation = `Para evitar que el municipio sea juez y parte sobre sus propias obras (como un relleno sanitario, planta de tratamiento o vía urbana), la competencia pasa al nivel superior inmediato: el GAD Provincial, siempre que esté acreditado ante el Sistema Único de Manejo Ambiental.`;
+          chain = [
+            { title: `Si no hubiera acreditación provincial`, text: `La competencia ascendería automáticamente a la Autoridad Ambiental Nacional (COA, Art. 166.5).` },
+            { title: `Coordinación rural y ciudadana`, text: `Si la obra municipal impacta en parroquias rurales, debe coordinar con el GAD parroquial (COOTAD, Art. 137) y garantizar la consulta ambiental.` }
+          ];
+        } else {
+          authority = `Autoridad Ambiental Nacional (AAN)`;
+          rule = `Falta de acreditación — COA, Art. 166.5 y 167.2`;
+          explanation = `Al ser un proyecto promovido por un GAD Municipal y no existir una autoridad provincial acreditada ante el SUMA, la Autoridad Ambiental Nacional asume de manera supletoria y exclusiva el otorgamiento y control de la autorización ambiental.`;
+          chain = [
+            { title: `Fortalecimiento de capacidades`, text: `El COA prevé el fortalecimiento técnico e institucional para que los GAD alcancen y mantengan su acreditación ante el SUMA.` },
+            { title: `Control concurrente`, text: `La AAN ejerce el control ambiental mientras el municipio mantiene sus competencias exclusivas de uso del suelo y prestación del servicio.` }
+          ];
+        }
+      } else if (scope === 'multiprovincial_canton') {
+        if (accredited) {
+          authority = `GAD Provincial acreditado ante el SUMA`;
+          rule = `Regla multicantonal — COA, Art. 168.3`;
+          explanation = `Cuando un proyecto abarca más de un cantón dentro de la misma provincia, supera la escala cantonal y corresponde al GAD Provincial acreditado ejercer como Autoridad Ambiental Competente.`;
+          chain = [
+            { title: `Articulación con PUGS cantonales`, text: `El proyecto debe compatibilizarse con los Planes de Uso y Gestión del Suelo de cada cantón involucrado.` },
+            { title: `Gestión mancomunada posible`, text: `Si se trata de servicios como residuos sólidos o agua, los municipios pueden conformar mancomunidades o consorcios (COOTAD, Art. 290).` }
+          ];
+        } else {
+          authority = `Autoridad Ambiental Nacional (AAN)`;
+          rule = `Regla multicantonal sin acreditación — COA, Art. 168.3`;
+          explanation = `Al involucrar a más de un municipio y no contar el GAD Provincial con acreditación vigente ante el SUMA, la Autoridad Ambiental Nacional asume la competencia ambiental.`;
+          chain = [
+            { title: `Sujeción técnica`, text: `Se aplican las normas nacionales de calidad ambiental y los planes de gestión de cuencas si hay afectación hídrica.` }
+          ];
+        }
+      } else {
+        // promoter is privado or parroquial, scope is cantonal
+        if (accredited) {
+          authority = `GAD Municipal o Metropolitano acreditado`;
+          rule = promoter === 'parroquial' ? `Regla por promotor parroquial — COA, Art. 167.1` : `Regla por circunscripción cantonal — COA, Art. 168.1`;
+          explanation = promoter === 'parroquial'
+            ? `Los proyectos promovidos por una o varias juntas parroquiales rurales son evaluados y regulados por el GAD Municipal o Metropolitano acreditado de su cantón (en su defecto, por el Provincial acreditado o la AAN).`
+            : `Para proyectos privados, comunitarios o de economía mixta ejecutados dentro de un solo cantón (fuera del SNAP, Patrimonio Forestal o sectores estratégicos), la autoridad ambiental competente es el GAD Municipal o Metropolitano acreditado.`;
+          chain = [
+            { title: `Distribución urbano-rural (COA, Art. 27)`, text: `Si el GAD Provincial posee la competencia ambiental acreditada, el municipio ejerce sus facultades de control ambiental prioritariamente en la zona urbana mientras mantiene su rectoría sobre el uso del suelo cantonal.` },
+            { title: `Resolución de conflictos (COA, Art. 169)`, text: `Si concurrieran dos autoridades acreditadas en la misma circunscripción, la competencia se define por actividad, territorio y tiempo o la dirime la AAN.` }
+          ];
+        } else {
+          authority = `GAD Provincial acreditado o, en su defecto, AAN`;
+          rule = `Escala por falta de acreditación municipal — COA, Arts. 167.1 y 168.1`;
+          explanation = `Cuando el GAD Municipal o Metropolitano no está acreditado ante el SUMA, la competencia ambiental pasa al GAD Provincial acreditado; si este tampoco estuviera acreditado, asume la Autoridad Ambiental Nacional.`;
+          chain = [
+            { title: `Principio de subsidiariedad`, text: `La falta de capacidad acreditada en un nivel no deja sin tutela al ecosistema: el nivel inmediato superior acreditado o la AAN cubre la función.` },
+            { title: `Competencias municipales vigentes`, text: `Aunque no emita la licencia ambiental, el municipio sigue regulando el uso del suelo mediante el PUGS y controlando descargas al alcantarillado.` }
+          ];
+        }
+      }
+
+      const badgeEl = document.getElementById('sim-badge');
+      const authEl = document.getElementById('sim-authority');
+      const ruleEl = document.getElementById('sim-rule');
+      const expEl = document.getElementById('sim-explanation');
+      const chainEl = document.getElementById('sim-chain');
+
+      if (badgeEl) badgeEl.textContent = (authority.indexOf('Nacional') !== -1) ? 'COMPETENCIA NACIONAL' : 'COMPETENCIA DESCENTRALIZADA';
+      if (authEl) authEl.textContent = authority;
+      if (ruleEl) ruleEl.textContent = `Regla aplicable: ${rule}`;
+      if (expEl) expEl.textContent = explanation;
+      if (chainEl) {
+        chainEl.innerHTML = chain.map(function (item) {
+          return `
+            <div class="sim-chain-item">
+              <strong style="display:block; font-size:0.9rem; margin-bottom:var(--space-xs);">${item.title}</strong>
+              <span style="font-size:0.88rem; color:var(--on-surface-variant);">${item.text}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // Initialize interactive views on load
+    document.addEventListener('DOMContentLoaded', function () {
+      selectPrinciple('unidad');
+      renderSectorMatrix();
+      updateCompetenceSim();
+    });
+  </script>
+ 
+</body></html>
